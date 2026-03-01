@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MUSICON - Mashup Generator</title>
+
+    <!-- Google Fonts: Poppins for clean, modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2 class="logo">MUSICON 🎵</h2>
+    <p class="tagline">Your Personal Mashup Studio</p>
+
+    <form id="mashupForm">
+
+        <div class="form-group">
+            <label>Singer Name</label>
+            <input type="text" name="singer" placeholder="e.g. Arijit Singh" required>
+        </div>
+
+        <div class="form-group">
+            <label>Number of Videos</label>
+            <input type="number" name="videos" placeholder="Must be greater than 10" required>
+        </div>
+
+        <div class="form-group">
+            <label>Duration per Clip (seconds)</label>
+            <input type="number" name="duration" placeholder="Must be greater than 20" required>
+        </div>
+
+        <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" name="email" placeholder="yourname@gmail.com" required>
+        </div>
+
+        <button type="submit" id="submitBtn">
+            Generate &amp; Send 🚀
+        </button>
+
+        <!-- Shown while the mashup is being processed -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Building your mashup... 🎧</p>
+            <p>This may take a couple of minutes. We'll deliver it straight to your inbox.</p>
+        </div>
+
+        <!-- Displayed on successful completion -->
+        <div class="success" id="success"></div>
+
+        <!-- Displayed when an error occurs -->
+        <div class="error" id="error"></div>
+
+    </form>
+
+</div>
+
+<footer>
+    <p>MUSICON &mdash; Roll No. 102317155</p>
+    <p>Automated Mashup Generator</p>
+</footer>
+
+<script>
+    // Intercept form submission and handle it via fetch (no page reload)
+    document.getElementById("mashupForm").addEventListener("submit", async function(e) {
+
+        e.preventDefault();
+
+        const formData = new FormData(this);
+
+        // Disable the button and show the loading indicator while processing
+        document.getElementById("submitBtn").disabled = true;
+        document.getElementById("submitBtn").innerText = "Processing...";
+        document.getElementById("loading").style.display = "block";
+        document.getElementById("success").innerText = "";
+        document.getElementById("error").innerText = "";
+
+        try {
+            const response = await fetch("/", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.text();
+
+            // Hide loader and re-enable button once response is received
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("submitBtn").disabled = false;
+            document.getElementById("submitBtn").innerText = "Generate & Send 🚀";
+
+            // Route the server response to the appropriate message box
+            if (response.ok) {
+                document.getElementById("success").innerText = result;
+            } else {
+                document.getElementById("error").innerText = result;
+            }
+
+        } catch (err) {
+            // Handle unexpected network or runtime errors gracefully
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("error").innerText = "Something went wrong: " + err.message;
+            document.getElementById("submitBtn").disabled = false;
+            document.getElementById("submitBtn").innerText = "Generate & Send 🚀";
+        }
+    });
+</script>
+
+</body>
+</html>

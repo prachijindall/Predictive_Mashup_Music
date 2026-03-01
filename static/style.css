@@ -1,0 +1,217 @@
+/* Reset default browser styles and apply global font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Full-viewport background image */
+body {
+    min-height: 100vh;
+    background: url("bg.jpg") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* Deep purple-tinted overlay with strong blur */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(30, 0, 60, 0.75), rgba(0, 0, 30, 0.8));
+    backdrop-filter: blur(8px);
+    z-index: 0;
+}
+
+/* Main card with purple-glass aesthetic */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 440px;
+    padding: 45px 40px;
+    border-radius: 28px;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(180, 100, 255, 0.25);
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        0 0 60px rgba(150, 50, 255, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+    text-align: center;
+}
+
+/* Card heading */
+.container h2 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Wrapper for each label-input pair */
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+/* Labels styled in soft lavender */
+.form-group label {
+    color: #c8a8ff;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    display: block;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+/* Pill-shaped input fields with purple accent */
+.form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 50px;
+    border: 1px solid rgba(180, 100, 255, 0.2);
+    outline: none;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Purple glow on focus */
+.form-group input:focus {
+    background: rgba(180, 100, 255, 0.12);
+    border-color: rgba(180, 100, 255, 0.6);
+    box-shadow: 0 0 18px rgba(160, 80, 255, 0.3);
+}
+
+/* Animated gradient button — purple to pink */
+button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 50px;
+    border: none;
+    margin-top: 6px;
+
+    background: linear-gradient(135deg, #a855f7, #ec4899, #6366f1);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Continuously animate the button gradient */
+@keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(168, 85, 247, 0.5);
+}
+
+/* Press feedback */
+button:active {
+    transform: scale(0.97);
+}
+
+/* Loading indicator — hidden until triggered by JS */
+.loading {
+    display: none;
+    margin-top: 22px;
+    text-align: center;
+    color: #c084fc;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Dual-ring spinner for a more modern look */
+.spinner {
+    margin: 0 auto 10px;
+    width: 34px;
+    height: 34px;
+    border: 4px solid rgba(180, 100, 255, 0.15);
+    border-top: 4px solid #a855f7;
+    border-right: 4px solid #ec4899;
+    border-radius: 50%;
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Sticky footer with translucent purple tint */
+footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 14px 0;
+    text-align: center;
+    background: rgba(20, 0, 40, 0.6);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(180, 100, 255, 0.15);
+    color: #c8a8ff;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+footer p {
+    margin: 2px 0;
+}
+
+/* App logo with purple-to-pink gradient text */
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #c084fc, #f472b6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 4px;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 0 16px rgba(192, 132, 252, 0.5));
+}
+
+/* Tagline beneath the logo */
+.tagline {
+    font-size: 13px;
+    color: rgba(200, 168, 255, 0.7);
+    margin-bottom: 28px;
+    letter-spacing: 0.3px;
+}
+
+/* Success message in soft green */
+.success {
+    margin-top: 16px;
+    color: #86efac;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Error message in warm red */
+.error {
+    margin-top: 16px;
+    color: #fca5a5;
+    font-weight: 600;
+    font-size: 14px;
+}
